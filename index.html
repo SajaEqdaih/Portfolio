@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="محمود - مصور فوتوغرافي وصانع محتوى بصري | Mahmoud - Photographer & Visual Storyteller" />
+  <meta name="keywords" content="مصور, فوتوغرافي, أفراح, بورتريه, عمان, خليج, photographer, Oman, Gulf, wedding" />
+  <title>MAHMOUD Photography</title>
+
+  <!-- Google Fonts: Cairo (Arabic) + Poppins (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+
+      <!-- Logo -->
+      <a href="#hero" class="nav-logo">
+        <span class="logo-main">MAHMOUD</span>
+        <span class="logo-sub" data-ar="تصوير" data-en="Photography">تصوير</span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#portfolio" data-ar="الأعمال" data-en="Portfolio">الأعمال</a></li>
+        <li><a href="#about"    data-ar="عني"     data-en="About">عني</a></li>
+        <li><a href="#services" data-ar="الخدمات" data-en="Services">الخدمات</a></li>
+        <li><a href="#contact"  data-ar="تواصل"   data-en="Contact">تواصل</a></li>
+      </ul>
+
+      <!-- Language Switcher -->
+      <div class="lang-switcher">
+        <button class="lang-btn active" id="btnAr" onclick="setLang('ar')">عربي</button>
+        <span class="lang-divider">|</span>
+        <button class="lang-btn" id="btnEn" onclick="setLang('en')">English</button>
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#portfolio" data-ar="الأعمال" data-en="Portfolio" onclick="closeMobileMenu()">الأعمال</a></li>
+        <li><a href="#about"    data-ar="عني"     data-en="About"     onclick="closeMobileMenu()">عني</a></li>
+        <li><a href="#services" data-ar="الخدمات" data-en="Services"  onclick="closeMobileMenu()">الخدمات</a></li>
+        <li><a href="#contact"  data-ar="تواصل"   data-en="Contact"   onclick="closeMobileMenu()">تواصل</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       SECTION 1 — HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+
+    <!-- Hero background image — replace src with your own photo -->
+    <div class="hero-bg">
+      <img
+        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1800&q=80"
+        alt="Hero Photography"
+        class="hero-img"
+      />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content fade-in">
+      <p class="hero-eyebrow" data-ar="مرحباً بكم" data-en="Welcome">مرحباً بكم</p>
+      <h1 class="hero-name">MAHMOUD</h1>
+      <h2 class="hero-title" data-ar="مصور فوتوغرافي وصانع محتوى بصري" data-en="Photographer & Visual Storyteller">
+        مصور فوتوغرافي وصانع محتوى بصري
+      </h2>
+      <p class="hero-desc" data-ar="أوثق اللحظات وأحوّلها إلى قصص بصرية خالدة." data-en="Capturing moments and transforming them into timeless visual stories.">
+        أوثق اللحظات وأحوّلها إلى قصص بصرية خالدة.
+      </p>
+      <div class="hero-buttons">
+        <a href="#portfolio" class="btn btn-primary" data-ar="شاهد الأعمال" data-en="View Portfolio">شاهد الأعمال</a>
+        <a href="#contact"  class="btn btn-outline" data-ar="تواصل الآن"  data-en="Contact Now">تواصل الآن</a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 2 — PORTFOLIO GALLERY
+       ─────────────────────────────────────────────────────────────
+       HOW TO ADD NEW PHOTOS:
+       1. Place your image file in the "images/" folder
+          e.g. images/wedding3.jpg
+       2. Copy one of the <div class="gallery-item"> blocks below
+       3. Change the <img src="..."> to your image path
+       4. Change data-category to: wedding / portrait / commercial / travel
+       5. Update the alt text
+       That's it! The filter system works automatically.
+  ============================================================ -->
+  <section class="section" id="portfolio">
+    <div class="container">
+
+      <div class="section-header">
+        <p class="section-eyebrow" data-ar="المعرض" data-en="Gallery">المعرض</p>
+        <h2 class="section-title" data-ar="أعمالي" data-en="My Portfolio">أعمالي</h2>
+        <div class="title-line"></div>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all"        data-ar="الكل"      data-en="All">الكل</button>
+        <button class="filter-btn"        data-filter="wedding"    data-ar="الأفراح"   data-en="Wedding">الأفراح</button>
+        <button class="filter-btn"        data-filter="portrait"   data-ar="البورتريه" data-en="Portrait">البورتريه</button>
+        <button class="filter-btn"        data-filter="commercial" data-ar="التجاري"   data-en="Commercial">التجاري</button>
+        <button class="filter-btn"        data-filter="travel"     data-ar="السفر"     data-en="Travel">السفر</button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="gallery-grid" id="galleryGrid">
+
+        <!-- WEDDING PHOTOS -->
+        <!-- To add a photo: copy this block, change src, alt, and keep data-category="wedding" -->
+        <div class="gallery-item" data-category="wedding">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80" alt="Wedding Photography" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="wedding">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80" alt="Wedding Ceremony" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <!-- PORTRAIT PHOTOS -->
+        <!-- To add a photo: copy this block, change src, alt, and keep data-category="portrait" -->
+        <div class="gallery-item" data-category="portrait">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=800&q=80" alt="Portrait Photography" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="portrait">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Portrait Session" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <!-- COMMERCIAL PHOTOS -->
+        <!-- To add a photo: copy this block, change src, alt, and keep data-category="commercial" -->
+        <div class="gallery-item" data-category="commercial">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Commercial Photography" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="commercial">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="Product Photography" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <!-- TRAVEL PHOTOS -->
+        <!-- To add a photo: copy this block, change src, alt, and keep data-category="travel" -->
+        <div class="gallery-item" data-category="travel">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80" alt="Travel Photography" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="travel">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80" alt="Landscape Travel" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="wedding">
+          <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80" alt="Wedding Details" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="portrait">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=800&q=80" alt="Portrait Natural Light" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="travel">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=800&q=80" alt="Desert Travel" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-category="commercial">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80" alt="Business Commercial" loading="lazy" />
+          <div class="gallery-overlay">
+            <span class="gallery-icon">🔍</span>
+          </div>
+        </div>
+
+      </div><!-- /gallery-grid -->
+
+    </div>
+  </section>
+
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">&#8249;</button>
+    <button class="lightbox-next" id="lightboxNext" aria-label="Next">&#8250;</button>
+    <div class="lightbox-inner">
+      <img src="" alt="Preview" id="lightboxImg" />
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       SECTION 3 — ABOUT
+  ============================================================ -->
+  <section class="section section-alt" id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-image">
+          <!-- Replace with Mahmoud's portrait photo -->
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80"
+            alt="Mahmoud - Photographer"
+            loading="lazy"
+          />
+          <div class="about-image-accent"></div>
+        </div>
+
+        <div class="about-content">
+          <p class="section-eyebrow" data-ar="من أنا" data-en="About Me">من أنا</p>
+          <h2 class="section-title" data-ar="محمود" data-en="Mahmoud">محمود</h2>
+          <div class="title-line"></div>
+          <p class="about-text" data-ar="أنا محمود، مصور فوتوغرافي وصانع محتوى بصري أؤمن بأن كل صورة تحمل قصة ومشاعر تستحق أن تُروى بأسلوب احترافي وأنيق." data-en="I am Mahmoud, a professional photographer and visual storyteller who believes every image carries a unique story worth telling through elegant and professional imagery.">
+            أنا محمود، مصور فوتوغرافي وصانع محتوى بصري أؤمن بأن كل صورة تحمل قصة ومشاعر تستحق أن تُروى بأسلوب احترافي وأنيق.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-number">+500</span>
+              <span class="stat-label" data-ar="جلسة تصوير" data-en="Photo Sessions">جلسة تصوير</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">+200</span>
+              <span class="stat-label" data-ar="عميل سعيد" data-en="Happy Clients">عميل سعيد</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number">+7</span>
+              <span class="stat-label" data-ar="سنوات خبرة" data-en="Years Experience">سنوات خبرة</span>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-primary" data-ar="تواصل معي" data-en="Get In Touch">تواصل معي</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 4 — WHY CHOOSE ME
+  ============================================================ -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow" data-ar="لماذا أنا" data-en="Why Me">لماذا أنا</p>
+        <h2 class="section-title" data-ar="لماذا تختارني" data-en="Why Choose Me">لماذا تختارني</h2>
+        <div class="title-line"></div>
+      </div>
+
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 data-ar="خبرة ميدانية" data-en="Field Experience">خبرة ميدانية</h3>
+          <p data-ar="سنوات من العمل الميداني تمنحني القدرة على التعامل مع أي ظرف وإنتاج أفضل النتائج." data-en="Years of fieldwork give me the ability to handle any condition and produce the best results.">
+            سنوات من العمل الميداني تمنحني القدرة على التعامل مع أي ظرف وإنتاج أفضل النتائج.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+          </div>
+          <h3 data-ar="معالجة احترافية" data-en="Professional Editing">معالجة احترافية</h3>
+          <p data-ar="كل صورة تمر بمعالجة احترافية دقيقة لضمان أعلى جودة ممكنة في التسليم النهائي." data-en="Every image undergoes meticulous professional editing to ensure the highest quality in the final delivery.">
+            كل صورة تمر بمعالجة احترافية دقيقة لضمان أعلى جودة ممكنة في التسليم النهائي.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 data-ar="تسليم سريع" data-en="Fast Delivery">تسليم سريع</h3>
+          <p data-ar="أحرص على تسليم أعمالك في الوقت المحدد دون التنازل عن الجودة أو الاهتمام بالتفاصيل." data-en="I ensure your work is delivered on time without compromising on quality or attention to detail.">
+            أحرص على تسليم أعمالك في الوقت المحدد دون التنازل عن الجودة أو الاهتمام بالتفاصيل.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 6s4-6 11-6 11 6 11 6-4 6-11 6S1 6 1 6z"/><circle cx="12" cy="6" r="2"/></svg>
+          </div>
+          <h3 data-ar="اهتمام بالتفاصيل" data-en="Attention To Detail">اهتمام بالتفاصيل</h3>
+          <p data-ar="أؤمن بأن الجمال يكمن في التفاصيل، لذلك أولي اهتماماً خاصاً لكل عنصر في الصورة." data-en="I believe beauty lies in the details, so I pay special attention to every element in the image.">
+            أؤمن بأن الجمال يكمن في التفاصيل، لذلك أولي اهتماماً خاصاً لكل عنصر في الصورة.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 5 — SERVICES
+  ============================================================ -->
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow" data-ar="ما أقدمه" data-en="What I Offer">ما أقدمه</p>
+        <h2 class="section-title" data-ar="الخدمات" data-en="Services">الخدمات</h2>
+        <div class="title-line"></div>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card">
+          <div class="service-num">01</div>
+          <h3 data-ar="تصوير الأفراح" data-en="Wedding Photography">تصوير الأفراح</h3>
+          <p data-ar="توثيق لحظات فرحك بأسلوب سينمائي يحكي قصة يومك الاستثنائي بأدق تفاصيله." data-en="Documenting your joy in a cinematic style that tells the story of your exceptional day in its finest details.">
+            توثيق لحظات فرحك بأسلوب سينمائي يحكي قصة يومك الاستثنائي بأدق تفاصيله.
+          </p>
+          <a href="#contact" class="service-link" data-ar="اطلب الخدمة →" data-en="Request Service →">اطلب الخدمة →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">02</div>
+          <h3 data-ar="جلسات البورتريه" data-en="Portrait Sessions">جلسات البورتريه</h3>
+          <p data-ar="جلسات تصوير شخصية تبرز ملامحك وشخصيتك بطريقة فنية واحترافية فريدة." data-en="Personal photography sessions that highlight your features and personality in a unique and professional artistic way.">
+            جلسات تصوير شخصية تبرز ملامحك وشخصيتك بطريقة فنية واحترافية فريدة.
+          </p>
+          <a href="#contact" class="service-link" data-ar="اطلب الخدمة →" data-en="Request Service →">اطلب الخدمة →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">03</div>
+          <h3 data-ar="التصوير التجاري" data-en="Commercial Photography">التصوير التجاري</h3>
+          <p data-ar="صور تجارية احترافية تعكس هوية علامتك التجارية وتجذب عملاءك بقوة بصرية عالية." data-en="Professional commercial photos that reflect your brand identity and attract your customers with high visual impact.">
+            صور تجارية احترافية تعكس هوية علامتك التجارية وتجذب عملاءك بقوة بصرية عالية.
+          </p>
+          <a href="#contact" class="service-link" data-ar="اطلب الخدمة →" data-en="Request Service →">اطلب الخدمة →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">04</div>
+          <h3 data-ar="تصوير الفعاليات" data-en="Events Coverage">تصوير الفعاليات</h3>
+          <p data-ar="تغطية شاملة لفعالياتك ومناسباتك الخاصة بعين فنية ترصد كل لحظة مميزة." data-en="Comprehensive coverage of your events and special occasions with an artistic eye that captures every special moment.">
+            تغطية شاملة لفعالياتك ومناسباتك الخاصة بعين فنية ترصد كل لحظة مميزة.
+          </p>
+          <a href="#contact" class="service-link" data-ar="اطلب الخدمة →" data-en="Request Service →">اطلب الخدمة →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">05</div>
+          <h3 data-ar="تصوير السفر" data-en="Travel Photography">تصوير السفر</h3>
+          <p data-ar="رحلات تصوير استثنائية تلتقط جمال الأماكن والثقافات بأسلوب بصري مميز ومؤثر." data-en="Exceptional photography trips that capture the beauty of places and cultures with a distinctive and impactful visual style.">
+            رحلات تصوير استثنائية تلتقط جمال الأماكن والثقافات بأسلوب بصري مميز ومؤثر.
+          </p>
+          <a href="#contact" class="service-link" data-ar="اطلب الخدمة →" data-en="Request Service →">اطلب الخدمة →</a>
+        </div>
+
+        <div class="service-card">
+          <div class="service-num">06</div>
+          <h3 data-ar="صناعة المحتوى البصري" data-en="Visual Content Creation">صناعة المحتوى البصري</h3>
+          <p data-ar="محتوى بصري إبداعي متكامل لحضورك الرقمي على منصات التواصل الاجتماعي والتسويق." data-en="Comprehensive creative visual content for your digital presence on social media platforms and marketing.">
+            محتوى بصري إبداعي متكامل لحضورك الرقمي على منصات التواصل الاجتماعي والتسويق.
+          </p>
+          <a href="#contact" class="service-link" data-ar="اطلب الخدمة →" data-en="Request Service →">اطلب الخدمة →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 6 — INSTAGRAM GALLERY
+  ============================================================ -->
+  <section class="section" id="instagram">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow" data-ar="تابعني" data-en="Follow Me">تابعني</p>
+        <h2 class="section-title" data-ar="معرض إنستغرام" data-en="Instagram Gallery">معرض إنستغرام</h2>
+        <div class="title-line"></div>
+      </div>
+
+      <!-- Instagram Grid — Replace these images with actual Instagram photos -->
+      <div class="instagram-grid">
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="insta-item">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=500&q=80" alt="Instagram 1" loading="lazy" />
+          <div class="insta-overlay"><span>&#9825;</span></div>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="insta-item">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=500&q=80" alt="Instagram 2" loading="lazy" />
+          <div class="insta-overlay"><span>&#9825;</span></div>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="insta-item">
+          <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80" alt="Instagram 3" loading="lazy" />
+          <div class="insta-overlay"><span>&#9825;</span></div>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="insta-item">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&q=80" alt="Instagram 4" loading="lazy" />
+          <div class="insta-overlay"><span>&#9825;</span></div>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="insta-item">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80" alt="Instagram 5" loading="lazy" />
+          <div class="insta-overlay"><span>&#9825;</span></div>
+        </a>
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="insta-item">
+          <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=500&q=80" alt="Instagram 6" loading="lazy" />
+          <div class="insta-overlay"><span>&#9825;</span></div>
+        </a>
+      </div>
+
+      <div class="insta-cta">
+        <!-- Replace href with your actual Instagram profile URL -->
+        <a href="https://instagram.com" target="_blank" rel="noopener" class="btn btn-insta">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          <span data-ar="تابعني على إنستغرام" data-en="Follow On Instagram">تابعني على إنستغرام</span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 7 — CONTACT
+  ============================================================ -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow" data-ar="تواصل" data-en="Get In Touch">تواصل</p>
+        <h2 class="section-title" data-ar="تواصل معي" data-en="Contact Me">تواصل معي</h2>
+        <div class="title-line"></div>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Contact Info -->
+        <div class="contact-info">
+
+          <div class="contact-item">
+            <div class="contact-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.07 2.18 2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14v2.92z"/></svg>
+            </div>
+            <div>
+              <p class="contact-label" data-ar="الهاتف" data-en="Phone">الهاتف</p>
+              <a href="tel:0597054487" class="contact-value" dir="ltr">0597054487</a>
+            </div>
+          </div>
+
+          <!-- WhatsApp Big Button -->
+          <a href="https://wa.me/970597054487" target="_blank" rel="noopener" class="whatsapp-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            <span data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">تواصل عبر واتساب</span>
+          </a>
+
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-wrap">
+          <div class="contact-form">
+
+            <div class="form-group">
+              <label data-ar="الاسم" data-en="Name">الاسم</label>
+              <input type="text" id="formName" placeholder="" />
+            </div>
+
+            <div class="form-group">
+              <label data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
+              <input type="tel" id="formPhone" placeholder="" dir="ltr" />
+            </div>
+
+            <div class="form-group">
+              <label data-ar="البريد الإلكتروني" data-en="Email">البريد الإلكتروني</label>
+              <input type="email" id="formEmail" placeholder="" dir="ltr" />
+            </div>
+
+            <div class="form-group">
+              <label data-ar="الرسالة" data-en="Message">الرسالة</label>
+              <textarea id="formMessage" rows="5"></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-full" onclick="submitForm()" data-ar="إرسال" data-en="Send">إرسال</button>
+
+            <div class="form-success" id="formSuccess" data-ar="شكراً! سنتواصل معك قريباً." data-en="Thank you! We'll be in touch soon." style="display:none;">
+              شكراً! سنتواصل معك قريباً.
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       SECTION 8 — FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <span class="footer-logo">MAHMOUD</span>
+          <p data-ar="مصور فوتوغرافي وصانع محتوى بصري" data-en="Photographer & Visual Storyteller">
+            مصور فوتوغرافي وصانع محتوى بصري
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+          <h4 data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+          <ul>
+            <li><a href="#portfolio" data-ar="الأعمال"  data-en="Portfolio">الأعمال</a></li>
+            <li><a href="#about"    data-ar="عني"       data-en="About">عني</a></li>
+            <li><a href="#services" data-ar="الخدمات"  data-en="Services">الخدمات</a></li>
+            <li><a href="#contact"  data-ar="تواصل"    data-en="Contact">تواصل</a></li>
+          </ul>
+        </div>
+
+        <!-- Social -->
+        <div class="footer-social">
+          <h4 data-ar="تابعني" data-en="Follow Me">تابعني</h4>
+          <div class="social-icons">
+            <!-- Replace # with real profile links -->
+            <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://wa.me/970597054487" target="_blank" rel="noopener" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+            <a href="mailto:info@mahmoud.com" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="22" height="22"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 MAHMOUD Photography. <span data-ar="جميع الحقوق محفوظة" data-en="All Rights Reserved">جميع الحقوق محفوظة</span></p>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
